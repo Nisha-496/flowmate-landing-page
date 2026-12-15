@@ -13,7 +13,7 @@
 <body>
   <div class="frame">
 
-    <!-- 1. HEADER -->
+    <!-- header -->
     <header class="header">
       <a href="#" class="logo" aria-label="Flowmate home">
         <span class="logo-name">flowmate</span>
@@ -48,7 +48,7 @@
     </header>
 
     <main>
-      <!-- 2. HERO -->
+      <!-- hero -->
       <section class="hero" id="home">
         <div class="hero-text">
           <h1>
@@ -67,11 +67,71 @@
         </div>
       </section>
 
-      <!-- 3. BODY SECTIONS (day 2) -->
     </main>
 
-    <!-- 4. FOOTER (day 2) -->
   </div>
+
+  <!-- pricing -->
+  <section class="pricing" id="pricing">
+    <h2>Choose the right plan for<br>your business</h2>
+
+    <div class="billing-toggle">
+      <span class="label active" id="labelMonthly">Monthly</span>
+      <button class="switch" id="billingSwitch" role="switch" aria-checked="false" aria-label="Switch to yearly billing"></button>
+      <span class="label" id="labelYearly">Yearly</span>
+    </div>
+
+    <div class="plans">
+        <article class="plan">
+          <div class="plan-inner">
+            <h3>Basic</h3>
+            <p class="plan-desc">The prevailing view assumed lorem ipsum was born as a nonsense text.</p>
+            <p class="price"><span class="amount" data-monthly="19.00" data-yearly="11.40">$19.00</span></p>
+            <p class="period">Per Month</p>
+            <ul class="features">
+              <li>Track income &amp; expenses</li>
+              <li>Send custom invoices &amp; quotes</li>
+              <li>Connect your bank</li>
+              <li>Insights &amp; reports</li>
+            </ul>
+            <a href="#" class="btn btn-outline btn-block">Start Free Trial</a>
+          </div>
+        </article>
+        <article class="plan featured">
+          <div class="plan-inner">
+            <span class="badge">Save 40%</span>
+            <h3>Standard</h3>
+            <p class="plan-desc">The prevailing view assumed lorem ipsum was born as a nonsense text.</p>
+            <p class="price"><span class="amount" data-monthly="32.00" data-yearly="19.20">$32.00</span></p>
+            <p class="period">Per Month</p>
+            <ul class="features">
+              <li>Track income &amp; expenses</li>
+              <li>Send custom invoices &amp; quotes</li>
+              <li>Connect your bank</li>
+              <li>Insights &amp; reports</li>
+            </ul>
+            <a href="#" class="btn btn-primary btn-block">Get Started Now</a>
+          </div>
+        </article>
+        <article class="plan">
+          <div class="plan-inner">
+            <h3>Premium</h3>
+            <p class="plan-desc">The prevailing view assumed lorem ipsum was born as a nonsense text.</p>
+            <p class="price"><span class="amount" data-monthly="48.00" data-yearly="28.80">$48.00</span></p>
+            <p class="period">Per Month</p>
+            <ul class="features">
+              <li>Track income &amp; expenses</li>
+              <li>Send custom invoices &amp; quotes</li>
+              <li>Connect your bank</li>
+              <li>Insights &amp; reports</li>
+            </ul>
+            <a href="#" class="btn btn-outline btn-block">Get Started Now</a>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <!-- footer goes here -->
 
   <script src="js/script.js"></script>
 </body>
