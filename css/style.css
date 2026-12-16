@@ -10,16 +10,16 @@
   --font-body: "Inter", sans-serif;
 }
 
-/* basic reset */
+/* reset */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { font-family: var(--font-body); color: var(--text); background: var(--bg); padding: clamp(8px, 2.5vw, 40px); }
+body { font-family: var(--font-body); color: var(--text); background: var(--bg); padding: 30px; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 button { font: inherit; border: 0; background: none; cursor: pointer; color: inherit; }
 
-/* main card with the white border */
+/* big card with the white border around it */
 .frame {
   max-width: 1400px;
   margin: 0 auto;
@@ -27,8 +27,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   border: 8px solid var(--white);
   border-radius: var(--radius-frame);
   overflow: hidden;
-  padding: 0 clamp(20px, 6vw, 130px);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .04);
+  padding: 0 100px;
 }
 
 /* buttons */
@@ -122,7 +121,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .hero h1 {
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: clamp(34px, 4.2vw, 52px);
+  font-size: 52px;
   line-height: 1.1;
   letter-spacing: -1.5px;
 }
@@ -143,7 +142,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .pricing {
   max-width: 1400px;
   margin: 24px auto 0;
-  padding: 70px clamp(16px, 5vw, 100px) 90px;
+  padding: 70px 100px 90px;
   background: var(--white);
   border-radius: var(--radius-frame);
   text-align: center;
@@ -151,7 +150,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .pricing h2 {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: clamp(26px, 3.2vw, 36px);
+  font-size: 36px;
   line-height: 1.25;
   color: var(--blue);
 }
@@ -218,19 +217,23 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 }
 .period { margin-top: 6px; font-size: 13px; }
 
-.features { margin: 16px 0 32px; display: grid; gap: 16px; }
-.features li {
+.plan-list { margin: 16px 0 32px; display: grid; gap: 16px; }
+.plan-list li {
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 14px;
 }
-.features li::before {
-  content: "";
-  flex: none;
-  width: 20px; height: 20px;
+.plan-list li::before {
+  content: "✓";
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
   border-radius: 50%;
-  background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5'/%3E%3C/svg%3E") center / 100% no-repeat;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 12px;
 }
 
 .badge {
@@ -247,10 +250,64 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .btn-outline { background: var(--white); border: 1px solid #ececec; color: var(--text); }
 .plan.featured .btn { padding: 15px 22px; }
 
-/* media queries */
-/* tablet and below */
+/* common style for the sections below the hero */
+.section {
+  max-width: 1400px;
+  margin: 24px auto 0;
+  padding: 90px 130px;
+  background: #F6F9FF;
+  border-radius: var(--radius-frame);
+}
+.section h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.25;
+  color: var(--blue);
+}
+.eyebrow { font-size: 14px; margin-bottom: 14px; }
+.lead { font-size: 14px; line-height: 1.9; }
+
+/* white cards used in features and integrations */
+.card {
+  background: var(--white);
+  border-radius: 22px;
+  padding: 9px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, .06);
+}
+.card-inner {
+  height: 100%;
+  border: 1px dashed #dcdcdc;
+  border-radius: 16px;
+  padding: 30px 32px 34px;
+}
+.card-icon { display: block; margin-bottom: 26px; color: #111; }
+.card h3 { font-family: var(--font-heading); font-weight: 500; font-size: 21px; }
+.card p { margin: 16px 0 20px; font-size: 14px; line-height: 1.8; color: #333; }
+
+/* features */
+.features {
+  display: grid;
+  grid-template-columns: 1fr 620px;
+  gap: 40px;
+  align-items: start;
+  padding: 110px 150px 80px;
+}
+.features-text { max-width: 350px; padding-top: 6px; }
+.features-text h2 { font-size: 32px; width: 200px; margin-bottom: 30px; }
+.features-text .lead { font-size: 14px; line-height: 24px; margin-bottom: 30px; }
+.features-text .btn { padding: 13px 40px; }
+.features-grid { display: grid; grid-template-columns: 296px 296px; gap: 28px; }
+.features-grid .card-inner { padding: 32px 34px 36px; }
+.features-grid .card-icon { margin-bottom: 22px; }
+.features-grid .card p { line-height: 24px; }
+
+/* tablet */
 @media (max-width: 900px) {
-  .frame { border-width: 6px; border-radius: 36px; }
+  body { padding: 10px; }
+  .frame { border-width: 6px; border-radius: 36px; padding: 0 40px; }
+  .hero h1 { font-size: 42px; }
+  .pricing h2, .section h2 { font-size: 28px; }
   .menu-toggle { display: flex; }
 
   .nav-wrap {
@@ -276,15 +333,22 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   .hero-buttons { justify-content: center; }
   .hero-image img { max-width: 480px; }
 
-  .pricing { margin-top: 8px; border-radius: 36px; padding-top: 50px; }
+  .pricing { margin-top: 8px; border-radius: 36px; padding: 50px 24px 60px; }
   .plans { grid-template-columns: 1fr; max-width: 420px; }
+
+  .section { margin-top: 8px; border-radius: 36px; padding: 56px 24px; }
+  .features { grid-template-columns: 1fr; gap: 40px; padding: 56px 24px; }
+  .features-text { max-width: none; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
 }
 
-/* phones */
+/* mobile */
 @media (max-width: 480px) {
   .frame { padding: 0 16px; border-radius: 28px; }
+  .hero h1 { font-size: 34px; }
   .header { padding: 20px 0; }
   .nav-wrap { top: 70px; }
-  .hero h1 { letter-spacing: -1px; }
   .btn { padding: 12px 18px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .features-text h2 { width: auto; }
 }
