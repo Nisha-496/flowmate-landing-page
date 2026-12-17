@@ -1,4 +1,4 @@
-// open / close the menu on mobile
+// hamburger menu: click to open or close it
 const menuToggle = document.getElementById('menuToggle');
 const navMenu = document.getElementById('navMenu');
 
@@ -8,7 +8,7 @@ menuToggle.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded', isOpen);
 });
 
-// close the menu when a link is clicked
+// close the menu again after a link is clicked
 navMenu.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => {
     navMenu.classList.remove('open');
@@ -17,7 +17,8 @@ navMenu.querySelectorAll('a').forEach(link => {
   });
 });
 
-// switch prices between monthly and yearly (only on the home page)
+// pricing switch: swaps the prices between monthly and yearly
+// (only runs on the home page, other pages don't have it)
 const billingSwitch = document.getElementById('billingSwitch');
 
 if (billingSwitch) {
@@ -41,7 +42,7 @@ if (billingSwitch) {
   });
 }
 
-// show or clear the error under an input
+// puts the red error text under a field, empty message removes it
 function setError(input, message) {
   const note = input.closest('.field').querySelector('.error');
   note.textContent = message;
@@ -55,12 +56,12 @@ function isEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-// login form
+// login form: no server here, so it only checks the fields
 const loginForm = document.getElementById('loginForm');
 
 if (loginForm) {
   loginForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+    e.preventDefault(); // stops the page from reloading
     const email = document.getElementById('loginEmail');
     const password = document.getElementById('loginPassword');
 
@@ -74,7 +75,7 @@ if (loginForm) {
   });
 }
 
-// signup form
+// signup form: same idea, with a few more checks
 const signupForm = document.getElementById('signupForm');
 
 if (signupForm) {
@@ -98,3 +99,13 @@ if (signupForm) {
     }
   });
 }
+
+// faq page: click a question to open its answer, click again to close
+document.querySelectorAll('.faq-question').forEach(button => {
+  button.addEventListener('click', () => {
+    const item = button.parentElement;
+    const isOpen = item.classList.toggle('open');
+    button.setAttribute('aria-expanded', isOpen);
+    button.querySelector('.faq-icon').textContent = isOpen ? '−' : '+';
+  });
+});

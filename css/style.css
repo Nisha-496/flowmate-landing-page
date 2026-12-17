@@ -1,4 +1,4 @@
-/* colors, fonts */
+/* colors and fonts used all over the site */
 :root {
   color-scheme: only light;
   --bg: #E7F0FF;
@@ -89,7 +89,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   border-radius: 50%;
 }
 
-/* hamburger button, only shows on small screens */
+/* hamburger button, hidden on desktop and shown on small screens */
 .menu-toggle {
   display: none;
   width: 40px; height: 40px;
@@ -439,6 +439,33 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .auth-switch { margin-top: 24px; font-size: 14px; text-align: center; }
 .auth-switch a { color: var(--blue); font-weight: 500; }
 
+/* faq page */
+.faq { max-width: 720px; margin: 0 auto; padding: 30px 0 90px; }
+.faq h1 { font-family: var(--font-heading); font-size: 34px; font-weight: 700; color: var(--blue); text-align: center; }
+.faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.faq-item { background: var(--white); border-radius: 18px; box-shadow: 0 6px 30px rgba(0, 0, 0, .05); overflow: hidden; }
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 20px 24px;
+  border: none;
+  background: none;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.faq-icon { font-size: 22px; color: var(--blue); }
+.faq-answer { display: none; padding: 0 24px 20px; font-size: 14px; line-height: 1.7; color: #444; }
+.faq-item.open .faq-answer { display: block; }
+
+/* logout page */
+.logout-box { text-align: center; }
+.logout-box .btn-block { margin-top: 4px; }
+
 /* tablet */
 @media (max-width: 900px) {
   body { padding: 10px; }
@@ -501,4 +528,6 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   .footer-top { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .auth-inner { padding: 28px 20px; }
+  .faq h1 { font-size: 26px; }
+  .faq-question { padding: 16px 18px; font-size: 15px; }
 }
