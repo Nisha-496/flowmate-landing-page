@@ -17,23 +17,84 @@ navMenu.querySelectorAll('a').forEach(link => {
   });
 });
 
-// switch prices between monthly and yearly
+// switch prices between monthly and yearly (only on the home page)
 const billingSwitch = document.getElementById('billingSwitch');
-const labelMonthly = document.getElementById('labelMonthly');
-const labelYearly = document.getElementById('labelYearly');
-const amounts = document.querySelectorAll('.amount');
-const periods = document.querySelectorAll('.period');
 
-billingSwitch.addEventListener('click', () => {
-  const yearly = billingSwitch.getAttribute('aria-checked') !== 'true';
-  billingSwitch.setAttribute('aria-checked', yearly);
-  labelMonthly.classList.toggle('active', !yearly);
-  labelYearly.classList.toggle('active', yearly);
+if (billingSwitch) {
+  const labelMonthly = document.getElementById('labelMonthly');
+  const labelYearly = document.getElementById('labelYearly');
+  const amounts = document.querySelectorAll('.amount');
+  const periods = document.querySelectorAll('.period');
 
-  amounts.forEach(el => {
-    el.textContent = '$' + (yearly ? el.dataset.yearly : el.dataset.monthly);
+  billingSwitch.addEventListener('click', () => {
+    const yearly = billingSwitch.getAttribute('aria-checked') !== 'true';
+    billingSwitch.setAttribute('aria-checked', yearly);
+    labelMonthly.classList.toggle('active', !yearly);
+    labelYearly.classList.toggle('active', yearly);
+
+    amounts.forEach(el => {
+      el.textContent = '$' + (yearly ? el.dataset.yearly : el.dataset.monthly);
+    });
+    periods.forEach(el => {
+      el.textContent = yearly ? 'Per Month, billed yearly' : 'Per Month';
+    });
   });
-  periods.forEach(el => {
-    el.textContent = yearly ? 'Per Month, billed yearly' : 'Per Month';
+}
+
+// show or clear the error under an input
+function setError(input, message) {
+  const note = input.closest('.field').querySelector('.error');
+  note.textContent = message;
+  if (input.type !== 'checkbox') {
+    input.classList.toggle('invalid', message !== '');
+  }
+  return message === '';
+}
+
+function isEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+// login form
+const loginForm = document.getElementById('loginForm');
+
+if (loginForm) {
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail');
+    const password = document.getElementById('loginPassword');
+
+    const emailOk = setError(email, isEmail(email.value.trim()) ? '' : 'Please enter a valid email');
+    const passOk = setError(password, password.value.length >= 6 ? '' : 'Password must be at least 6 characters');
+
+    if (emailOk && passOk) {
+      document.getElementById('loginSuccess').textContent = 'Login successful! Taking you to the home page...';
+      setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+    }
   });
-});
+}
+
+// signup form
+const signupForm = document.getElementById('signupForm');
+
+if (signupForm) {
+  signupForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('signupName');
+    const email = document.getElementById('signupEmail');
+    const password = document.getElementById('signupPassword');
+    const confirm = document.getElementById('signupConfirm');
+    const terms = document.getElementById('signupTerms');
+
+    const nameOk = setError(name, name.value.trim() !== '' ? '' : 'Please enter your name');
+    const emailOk = setError(email, isEmail(email.value.trim()) ? '' : 'Please enter a valid email');
+    const passOk = setError(password, password.value.length >= 6 ? '' : 'Password must be at least 6 characters');
+    const confirmOk = setError(confirm, confirm.value === password.value && confirm.value !== '' ? '' : 'Passwords do not match');
+    const termsOk = setError(terms, terms.checked ? '' : 'Please accept the terms to continue');
+
+    if (nameOk && emailOk && passOk && confirmOk && termsOk) {
+      document.getElementById('signupSuccess').textContent = 'Account created! Taking you to the login page...';
+      setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+    }
+  });
+}
