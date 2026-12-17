@@ -109,3 +109,24 @@ document.querySelectorAll('.faq-question').forEach(button => {
     button.querySelector('.faq-icon').textContent = isOpen ? '−' : '+';
   });
 });
+
+// contact form: checks the fields and shows a thank you note
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('contactName');
+    const email = document.getElementById('contactEmail');
+    const message = document.getElementById('contactMessage');
+
+    const nameOk = setError(name, name.value.trim() !== '' ? '' : 'Please enter your name');
+    const emailOk = setError(email, isEmail(email.value.trim()) ? '' : 'Please enter a valid email');
+    const msgOk = setError(message, message.value.trim().length >= 10 ? '' : 'Message must be at least 10 characters');
+
+    if (nameOk && emailOk && msgOk) {
+      document.getElementById('contactSuccess').textContent = 'Thank you! Your message has been sent.';
+      contactForm.reset();
+    }
+  });
+}
