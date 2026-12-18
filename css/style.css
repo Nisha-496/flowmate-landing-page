@@ -439,6 +439,11 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .auth-switch { margin-top: 24px; font-size: 14px; text-align: center; }
 .auth-switch a { color: var(--blue); font-weight: 500; }
 
+/* heading at the top of the inner pages */
+.page-intro { max-width: 640px; margin: 0 auto; padding: 30px 0 60px; text-align: center; }
+.page-intro h1 { font-family: var(--font-heading); font-size: 42px; font-weight: 800; color: var(--blue); }
+.page-intro p { margin-top: 14px; font-size: 16px; line-height: 1.7; color: #444; }
+
 /* faq page */
 .faq { max-width: 720px; margin: 0 auto; padding: 30px 0 90px; }
 .faq h1 { font-family: var(--font-heading); font-size: 34px; font-weight: 700; color: var(--blue); text-align: center; }
@@ -555,5 +560,6 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .auth-inner { padding: 28px 20px; }
   .faq h1 { font-size: 26px; }
+  .page-intro h1 { font-size: 32px; }
   .faq-question { padding: 16px 18px; font-size: 15px; }
 }
