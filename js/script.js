@@ -17,6 +17,14 @@ navMenu.querySelectorAll('a').forEach(link => {
   });
 });
 
+// colour the menu link of the page we are on
+const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+navMenu.querySelectorAll('.nav a').forEach(link => {
+  if (link.getAttribute('href') === currentPage) {
+    link.classList.add('active');
+  }
+});
+
 // pricing switch: swaps the prices between monthly and yearly
 // (only runs on the home page, other pages don't have it)
 const billingSwitch = document.getElementById('billingSwitch');

@@ -79,6 +79,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .nav ul { display: flex; gap: 34px; }
 .nav a { font-size: 13px; font-weight: 500; transition: color .2s; }
 .nav a:hover { color: var(--blue); }
+.nav a.active { color: var(--blue); font-weight: 700; }
 
 .header-actions { display: flex; align-items: center; gap: 14px; }
 .login { font-size: 13px; font-weight: 500; }
